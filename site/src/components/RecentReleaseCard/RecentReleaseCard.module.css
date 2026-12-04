@@ -40,8 +40,8 @@
   height: 480px;
   border-radius: var(--radius-inner);
   overflow: hidden;
+  /* Stay --soft on hover: the loop frames already bake that colour in. */
   background: var(--soft);
-  transition: background-color 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
 }
 
 .video {
@@ -83,10 +83,6 @@
     background: var(--surface);
   }
 
-  .card:hover .media {
-    background: var(--surface);
-  }
-
   .card:hover .arrow {
     transform: translate(2px, -2px);
   }
@@ -99,7 +95,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .media,
   .arrow {
     transition: none;
   }
