@@ -113,8 +113,8 @@ export function SummClickthrough() {
     <figure
       ref={rootRef}
       className={`${styles.videoFrame} ${styles.heroFrame}`}
-      aria-label="Summ product clickthrough"
     >
+      {/* Single accessible name lives on the video, not the figure. */}
       <RecordingVideo recording={HERO} preload="metadata" />
     </figure>
   );

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactElement } from 'react';
 import CaseStudiesAccordion from '@/components/CaseStudiesAccordion/CaseStudiesAccordion';
 import RecentReleaseCard from '@/components/RecentReleaseCard/RecentReleaseCard';
+import { recentRelease } from '@/data/recentRelease';
 import MobileWebTile from './MobileWebTile';
 import { SummClickthrough, SummVideoGrid } from './SummVideos';
 import VersionHistoryTile from './VersionHistoryTile';
@@ -20,9 +21,10 @@ import styles from './CaseCards.module.css';
  * contain the "Portfolio" section (data-framer-name="Portfolio") with the
  * "Case studies" heading and the three "Onboarding card" links.
  *
- * The original tabbed device mockup is no longer shown. Clickthrough and the
- * 2-up loops are separate section children so Latest release can sit between
- * them under the section’s 40px gap. Text verbatim from content/home.md.
+ * The original tabbed device mockup is no longer shown. Clickthrough, optional
+ * Latest release, and the 2-up loops share a recordings stack: 40px gaps when
+ * the banner is present, 24px between clickthrough and grid when it is null.
+ * Text verbatim from content/home.md.
  *
  * No entrance animation: the original homepage carries no Framer appear
  * effects at all (`/` has zero `data-framer-appear-id` nodes in the mirror).
@@ -108,9 +110,17 @@ export default function CaseCards() {
         </div>
       </div>
 
-      <SummClickthrough />
-      <RecentReleaseCard />
-      <SummVideoGrid />
+      <div
+        className={
+          recentRelease
+            ? `${styles.recordingsStack} ${styles.recordingsStackWithRelease}`
+            : styles.recordingsStack
+        }
+      >
+        <SummClickthrough />
+        <RecentReleaseCard />
+        <SummVideoGrid />
+      </div>
 
       <div className={styles.featured}>
         <p className={styles.featuredLabel}>Featured case studies</p>

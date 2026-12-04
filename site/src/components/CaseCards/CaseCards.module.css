@@ -64,15 +64,23 @@
   color: var(--ink);
 }
 
-/* Clickthrough hero + recordings: 24px between the two, not the section's 40px. */
-.showcase {
+/* ---------- Product recordings: hero clickthrough, then 2-up loops ---------- */
+
+/*
+ * Clickthrough + optional Latest release + 2-up grid. Default 24px matches the
+ * old .showcase gap when the banner is absent; 40px when it is present so the
+ * banner keeps the section rhythm without regressing the null case.
+ */
+.recordingsStack {
   display: flex;
   flex-direction: column;
   gap: 24px;
   width: 100%;
 }
 
-/* ---------- Product recordings: hero clickthrough, then 2-up loops ---------- */
+.recordingsStackWithRelease {
+  gap: 40px;
+}
 
 .videoRow {
   display: grid;
@@ -94,6 +102,7 @@
 }
 
 .heroFrame {
+  width: 100%;
   aspect-ratio: 1280 / 866;
 }
 
