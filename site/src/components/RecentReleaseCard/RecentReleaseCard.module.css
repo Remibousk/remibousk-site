@@ -1,0 +1,114 @@
+/*
+ * Compact “Latest release” card inside SUMM — between meta row and SummVideos.
+ * Layout from designer mock v3 (mock.html). Section gap (40px) owns spacing.
+ */
+
+.latest {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--type-heading-weight);
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-leading);
+  color: var(--ink);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-width: 100%;
+  padding: 12px;
+  gap: 12px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 2px;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.arrow {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  transition: transform 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    background: var(--surface);
+  }
+
+  .card:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover .arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 809px) {
+  .card {
+    width: 340px;
+  }
+
+  .label {
+    font-size: 18px;
+  }
+}

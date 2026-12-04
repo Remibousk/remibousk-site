@@ -2,15 +2,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import CaseStudiesAccordion from '@/components/CaseStudiesAccordion/CaseStudiesAccordion';
+import RecentReleaseCard from '@/components/RecentReleaseCard/RecentReleaseCard';
 import MobileWebTile from './MobileWebTile';
 import SummVideos from './SummVideos';
 import VersionHistoryTile from './VersionHistoryTile';
 import styles from './CaseCards.module.css';
 
 /**
- * "SUMM" header block + product recordings + featured case-study banners
- * (Mobile web, then Version History) + collapsed "Other case studies"
- * accordion (card grid is unchanged once opened).
+ * "SUMM" header block + optional Latest release card + product recordings +
+ * featured case-study banners (Mobile web, then Version History) + collapsed
+ * "Other case studies" accordion (card grid is unchanged once opened).
  * Source: reference/mirror/home.html, the (unnamed) wrapper div that holds
  * both the "SUMM"/"Formerly Crypto Tax Calculator"/"Lead product designer"
  * heading (framer-1a9z7v2, no data-framer-name of its own) and, immediately
@@ -106,6 +107,8 @@ export default function CaseCards() {
           <h5 className={styles.subhead}>Lead product designer</h5>
         </div>
       </div>
+
+      <RecentReleaseCard />
 
       <SummVideos />
 

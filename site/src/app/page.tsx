@@ -1,6 +1,5 @@
 import LogoHoverHero from '@/components/LogoHoverHero/LogoHoverHero';
 import LogoRow from '@/components/LogoRow/LogoRow';
-import RecentRelease from '@/components/RecentRelease/RecentRelease';
 import CaseCards from '@/components/CaseCards/CaseCards';
 import SiteMinderTile from '@/components/SiteMinderTile/SiteMinderTile';
 import IbmSection from '@/components/IbmSection/IbmSection';
@@ -31,7 +30,6 @@ export default function HomePage() {
           </div>
           <main className={styles.column}>
             <LogoRow />
-            <RecentRelease />
             <CaseCards />
             <SiteMinderTile />
             <IbmSection />
