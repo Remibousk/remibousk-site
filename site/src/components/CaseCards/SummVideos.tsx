@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import styles from './CaseCards.module.css';
 
 interface Recording {
@@ -73,15 +73,7 @@ function RecordingVideo({
   );
 }
 
-/**
- * SUMM product recordings: the clickthrough as the section hero, then a
- * 2-up grid of remaining loops (including the mobile app). Play only while
- * in view so the homepage does not download the files on first paint;
- * pause for prefers-reduced-motion.
- */
-export default function SummVideos() {
-  const rootRef = useRef<HTMLDivElement>(null);
-
+function useInViewVideoPlay(rootRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -106,20 +98,46 @@ export default function SummVideos() {
 
     videos.forEach((video) => observer.observe(video));
     return () => observer.disconnect();
-  }, []);
+  }, [rootRef]);
+}
+
+/**
+ * SUMM clickthrough hero recording. Split from the 2-up grid so Latest
+ * release can sit between them under the section’s 40px gap.
+ */
+export function SummClickthrough() {
+  const rootRef = useRef<HTMLElement>(null);
+  useInViewVideoPlay(rootRef);
 
   return (
-    <div className={styles.showcase} ref={rootRef} aria-label="SUMM product recordings">
-      <figure className={`${styles.videoFrame} ${styles.heroFrame}`}>
-        <RecordingVideo recording={HERO} preload="metadata" />
-      </figure>
-      <div className={styles.videoRow}>
-        {TILES.map((recording) => (
-          <figure key={recording.src} className={styles.videoFrame}>
-            <RecordingVideo recording={recording} />
-          </figure>
-        ))}
-      </div>
+    <figure
+      ref={rootRef}
+      className={`${styles.videoFrame} ${styles.heroFrame}`}
+      aria-label="Summ product clickthrough"
+    >
+      <RecordingVideo recording={HERO} preload="metadata" />
+    </figure>
+  );
+}
+
+/**
+ * Remaining SUMM product loops in a 2-up grid (including the mobile app).
+ */
+export function SummVideoGrid() {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useInViewVideoPlay(rootRef);
+
+  return (
+    <div
+      className={styles.videoRow}
+      ref={rootRef}
+      aria-label="SUMM product recordings"
+    >
+      {TILES.map((recording) => (
+        <figure key={recording.src} className={styles.videoFrame}>
+          <RecordingVideo recording={recording} />
+        </figure>
+      ))}
     </div>
   );
 }
