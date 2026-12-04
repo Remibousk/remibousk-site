@@ -2,15 +2,17 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactElement } from 'react';
 import CaseStudiesAccordion from '@/components/CaseStudiesAccordion/CaseStudiesAccordion';
+import RecentReleaseCard from '@/components/RecentReleaseCard/RecentReleaseCard';
+import { recentRelease } from '@/data/recentRelease';
 import MobileWebTile from './MobileWebTile';
-import SummVideos from './SummVideos';
+import { SummClickthrough, SummVideoGrid } from './SummVideos';
 import VersionHistoryTile from './VersionHistoryTile';
 import styles from './CaseCards.module.css';
 
 /**
- * "SUMM" header block + product recordings + featured case-study banners
- * (Mobile web, then Version History) + collapsed "Other case studies"
- * accordion (card grid is unchanged once opened).
+ * "SUMM" header block + clickthrough + optional Latest release banner +
+ * remaining product recordings + featured case-study banners (Mobile web,
+ * then Version History) + collapsed "Other case studies" accordion.
  * Source: reference/mirror/home.html, the (unnamed) wrapper div that holds
  * both the "SUMM"/"Formerly Crypto Tax Calculator"/"Lead product designer"
  * heading (framer-1a9z7v2, no data-framer-name of its own) and, immediately
@@ -19,8 +21,9 @@ import styles from './CaseCards.module.css';
  * contain the "Portfolio" section (data-framer-name="Portfolio") with the
  * "Case studies" heading and the three "Onboarding card" links.
  *
- * The original tabbed device mockup is no longer shown. SummVideos places
- * the clickthrough as the section hero, then the remaining product loops.
+ * The original tabbed device mockup is no longer shown. Clickthrough, optional
+ * Latest release, and the 2-up loops share a recordings stack: 40px gaps when
+ * the banner is present, 24px between clickthrough and grid when it is null.
  * Text verbatim from content/home.md.
  *
  * No entrance animation: the original homepage carries no Framer appear
@@ -107,7 +110,17 @@ export default function CaseCards() {
         </div>
       </div>
 
-      <SummVideos />
+      <div
+        className={
+          recentRelease
+            ? `${styles.recordingsStack} ${styles.recordingsStackWithRelease}`
+            : styles.recordingsStack
+        }
+      >
+        <SummClickthrough />
+        <RecentReleaseCard />
+        <SummVideoGrid />
+      </div>
 
       <div className={styles.featured}>
         <p className={styles.featuredLabel}>Featured case studies</p>
