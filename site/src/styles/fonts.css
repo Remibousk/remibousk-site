@@ -1,6 +1,6 @@
 /*
- * Font family stacks. Figtree is loaded via next/font/google in
- * src/app/layout.tsx as --font-figtree-face.
+ * Font family stacks. Figtree is self-hosted via next/font/local in
+ * src/app/layout.tsx as --font-figtree-face (see src/fonts/).
  *
  * Legacy GT Walsheim / Inter / mono aliases remap to Figtree so existing
  * modules pick up the new typeface without per-file rewrites.

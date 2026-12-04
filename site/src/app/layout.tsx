@@ -1,17 +1,32 @@
 import type { Metadata } from 'next';
-import { Figtree } from 'next/font/google';
+import localFont from 'next/font/local';
 import '@/styles/tokens.css';
 import '@/styles/fonts.css';
 import '@/styles/type.css';
 import '@/styles/globals.css';
 
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
+const figtree = localFont({
+  src: [
+    {
+      path: '../fonts/Figtree-Regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/Figtree-SemiBold.woff2',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/Figtree-Bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
   variable: '--font-figtree-face',
   display: 'swap',
   // Metric-adjusted local fallback when Figtree is blocked / still loading.
-  adjustFontFallback: true,
+  adjustFontFallback: 'Arial',
   fallback: ['Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
 });
 
