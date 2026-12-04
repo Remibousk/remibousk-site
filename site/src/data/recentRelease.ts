@@ -28,7 +28,7 @@ export const recentRelease: RecentRelease | null = {
     webm: '/videos/ask-summ-loop.webm',
     poster: '/images/ask-summ-loop-poster.jpg',
     alt: 'The Ask Summ chat on a phone: the question "What were my best trades this year?" is typed and sent, and Summ answers with a table of three trades and their gains.',
-    width: 720,
-    height: 960,
+    width: 256,
+    height: 256,
   },
 };

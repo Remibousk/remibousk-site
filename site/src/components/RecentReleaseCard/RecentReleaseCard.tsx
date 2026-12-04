@@ -5,9 +5,9 @@ import { recentRelease } from '@/data/recentRelease';
 import styles from './RecentReleaseCard.module.css';
 
 /**
- * Compact “Latest release” link card inside the SUMM section — title styled
- * like Featured case studies, soft horizontal card with muted Ask Summ loop.
- * `recentRelease === null` renders nothing.
+ * Slim “Latest release” banner inside the SUMM section — title styled like
+ * Featured case studies, soft full-width strip with a square purple Ask Summ
+ * tile. `recentRelease === null` renders nothing.
  */
 export default function RecentReleaseCard() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -50,13 +50,13 @@ export default function RecentReleaseCard() {
         {sectionTitle}
       </h2>
       <a
-        className={styles.card}
+        className={styles.banner}
         href={url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Ask Summ for iPhone and Android, read the announcement (opens in a new tab)"
       >
-        <span className={styles.media}>
+        <span className={styles.tile}>
           <video
             ref={videoRef}
             className={styles.video}
@@ -75,9 +75,7 @@ export default function RecentReleaseCard() {
             <source src={media.mp4} type="video/mp4" />
           </video>
         </span>
-        <span className={styles.copy}>
-          <span className={styles.label}>{label}</span>
-        </span>
+        <span className={styles.label}>{label}</span>
         <svg
           className={styles.arrow}
           viewBox="0 0 22 22"

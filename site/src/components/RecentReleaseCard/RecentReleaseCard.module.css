@@ -1,6 +1,6 @@
 /*
- * Latest release card inside SUMM — full-width horizontal row:
- * media (3/4) left, label column right, ↗ absolute top-right.
+ * Latest release slim banner inside SUMM — full-width soft strip with a
+ * small square purple tile (120 / 88), label, and vertically centred ↗.
  */
 
 .latest {
@@ -20,13 +20,12 @@
   color: var(--ink);
 }
 
-.card {
-  position: relative;
+.banner {
   display: flex;
-  flex-direction: row;
-  align-items: stretch;
+  align-items: center;
+  gap: 24px;
   width: 100%;
-  padding: 12px;
+  padding: 12px 28px 12px 12px;
   border-radius: var(--radius);
   background: var(--soft);
   color: var(--ink);
@@ -34,15 +33,15 @@
   transition: background-color 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);
 }
 
-.media {
+.tile {
   position: relative;
   flex: none;
-  width: 240px;
-  aspect-ratio: 3 / 4;
+  width: 120px;
+  height: 120px;
   border-radius: var(--radius-inner);
   overflow: hidden;
-  /* Stay --soft on hover: the loop frames already bake that colour in. */
-  background: var(--soft);
+  /* Clip’s lavender; avoids a flash before poster/video paints. */
+  background: #e3b3f4;
 }
 
 .video {
@@ -51,23 +50,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
   display: block;
 }
 
-.copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 32px;
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 0 12px 0 12px;
-}
-
 .label {
+  flex: 1;
+  min-width: 0;
   font-family: var(--font-sans);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -75,46 +65,55 @@
 }
 
 .arrow {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  flex: none;
   width: 22px;
   height: 22px;
   transition: transform 240ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover {
+  .banner:hover {
     background: var(--surface);
   }
 
-  .card:hover .arrow {
+  .banner:hover .arrow {
     transform: translate(2px, -2px);
   }
 }
 
-.card:focus-visible {
+.banner:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
+  .banner,
   .arrow {
     transition: none;
   }
 
-  .card:hover .arrow {
+  .banner:hover .arrow {
     transform: none;
   }
 }
 
 @media (max-width: 809px) {
-  .media {
-    width: 140px;
+  .banner {
+    gap: 16px;
+    padding: 10px 16px 10px 10px;
+  }
+
+  .tile {
+    width: 88px;
+    height: 88px;
   }
 
   .label {
     font-size: 18px;
+  }
+
+  .arrow {
+    width: 20px;
+    height: 20px;
   }
 }
