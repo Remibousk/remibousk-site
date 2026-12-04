@@ -6,7 +6,7 @@ import styles from './RecentReleaseCard.module.css';
 
 /**
  * Compact “Latest release” link card inside the SUMM section — title styled
- * like Featured case studies, soft card with muted looping Ask Summ clip.
+ * like Featured case studies, soft horizontal card with muted Ask Summ loop.
  * `recentRelease === null` renders nothing.
  */
 export default function RecentReleaseCard() {
@@ -75,23 +75,23 @@ export default function RecentReleaseCard() {
             <source src={media.mp4} type="video/mp4" />
           </video>
         </span>
-        <span className={styles.labelRow}>
+        <span className={styles.copy}>
           <span className={styles.label}>{label}</span>
-          <svg
-            className={styles.arrow}
-            viewBox="0 0 22 22"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M6 16L16 6M8 6H16V14"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
         </span>
+        <svg
+          className={styles.arrow}
+          viewBox="0 0 22 22"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M6 16L16 6M8 6H16V14"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </a>
     </div>
   );
