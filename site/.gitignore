@@ -24,7 +24,7 @@
 .DS_Store
 *.pem
 
-# Self-hosted Framer font dumps — unused; site loads Figtree/DM Mono via next/font/google.
+# Self-hosted Framer font dumps — unused; Figtree lives in src/fonts via next/font/local.
 /public/fonts/
 
 # debug
