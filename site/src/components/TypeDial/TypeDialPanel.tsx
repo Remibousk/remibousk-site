@@ -48,8 +48,8 @@ type TokenRule = {
   changed: boolean;
 };
 
-function formatCss(rules: TokenRule[], onlyChanged: boolean): string {
-  const list = onlyChanged ? rules.filter((r) => r.changed) : rules;
+function formatCss(rules: TokenRule[], selector: ':root' | ':root:root'): string {
+  const list = rules.filter((r) => r.changed);
   if (!list.length) return '';
 
   const byScope: Record<Scope, TokenRule[]> = {
@@ -62,17 +62,17 @@ function formatCss(rules: TokenRule[], onlyChanged: boolean): string {
   const blocks: string[] = [];
   if (byScope.root.length) {
     blocks.push(
-      `:root {\n${byScope.root.map((r) => `  ${r.prop}: ${r.value};`).join('\n')}\n}`,
+      `${selector} {\n${byScope.root.map((r) => `  ${r.prop}: ${r.value};`).join('\n')}\n}`,
     );
   }
   if (byScope.tabletUp.length) {
     blocks.push(
-      `@media (min-width: 810px) {\n  :root {\n${byScope.tabletUp.map((r) => `    ${r.prop}: ${r.value};`).join('\n')}\n  }\n}`,
+      `@media (min-width: 810px) {\n  ${selector} {\n${byScope.tabletUp.map((r) => `    ${r.prop}: ${r.value};`).join('\n')}\n  }\n}`,
     );
   }
   if (byScope.desktopUp.length) {
     blocks.push(
-      `@media (min-width: 1200px) {\n  :root {\n${byScope.desktopUp.map((r) => `    ${r.prop}: ${r.value};`).join('\n')}\n  }\n}`,
+      `@media (min-width: 1200px) {\n  ${selector} {\n${byScope.desktopUp.map((r) => `    ${r.prop}: ${r.value};`).join('\n')}\n  }\n}`,
     );
   }
   return blocks.join('\n\n');
@@ -310,8 +310,8 @@ export default function TypeDialPanel() {
       styleEl.id = STYLE_ID;
       document.head.appendChild(styleEl);
     }
-    styleEl.textContent = formatCss(rules, false);
-    changedCssRef.current = formatCss(rules, true);
+    styleEl.textContent = formatCss(rules, ':root:root');
+    changedCssRef.current = formatCss(rules, ':root');
   }, [v]);
 
   useEffect(() => {
