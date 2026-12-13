@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "dialkit": "^2.3.0",
     "motion": "^12.43.0",
     "next": "^15.5.22",
     "react": "^19.2.8",

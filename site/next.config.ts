@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
+import { withDialKit } from "dialkit/next";
 
 const nextConfig: NextConfig = {
   output: "export",
   images: { unoptimized: true },
 };
 
-export default nextConfig;
+export default withDialKit(nextConfig);

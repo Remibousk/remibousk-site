@@ -16,9 +16,10 @@
 
 .heading {
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: 1.2;
+  font-weight: var(--type-section-heading-weight);
+  font-size: var(--type-section-heading-size);
+  line-height: var(--type-section-heading-leading);
+  letter-spacing: var(--type-section-heading-tracking);
   color: var(--text-primary);
   padding: 4px 0;
   margin: 0;
@@ -131,9 +132,10 @@
 .title,
 .dates {
   font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: 19px;
-  line-height: 1.2;
+  font-weight: var(--type-timeline-weight);
+  font-size: var(--type-timeline-size);
+  line-height: var(--type-timeline-leading);
+  letter-spacing: var(--type-timeline-tracking);
   color: var(--ink);
   margin: 0;
   transition: color 0.4s cubic-bezier(0.22, 1.1, 0.36, 1);
@@ -151,6 +153,7 @@
   flex: none;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--font-features-tabular);
 }
 
 .hiddenNote {

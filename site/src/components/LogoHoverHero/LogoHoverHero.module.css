@@ -33,11 +33,12 @@
   margin: 0;
   max-width: 16ch;
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: var(--type-hero-weight);
   /* Large but wraps comfortably; scales down on short / narrow viewports. */
-  font-size: clamp(32px, 6.2vw, 64px);
-  line-height: 1.1;
-  letter-spacing: var(--type-h1-tracking);
+  font-size: var(--type-hero-size);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
+  font-variation-settings: var(--font-variation-display);
   color: var(--ink);
   text-wrap: balance;
   text-align: center;

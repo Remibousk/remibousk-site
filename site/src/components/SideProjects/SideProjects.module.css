@@ -14,9 +14,10 @@
 
 .heading {
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: 1.2;
+  font-weight: var(--type-section-heading-weight);
+  font-size: var(--type-section-heading-size);
+  line-height: var(--type-section-heading-leading);
+  letter-spacing: var(--type-section-heading-tracking);
   color: var(--text-primary);
   padding: 4px 0;
   margin: 0;
@@ -115,9 +116,10 @@
 
 .name {
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: 19px;
-  line-height: 1.2;
+  font-weight: var(--type-card-weight);
+  font-size: var(--type-item-compact-size);
+  line-height: var(--type-card-leading);
+  letter-spacing: var(--type-card-tracking);
   color: var(--ink);
   margin: 0;
 }
@@ -131,6 +133,7 @@
   letter-spacing: var(--type-caption-tracking);
   text-transform: none;
   font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--font-features-tabular);
   color: var(--grey-text);
 }
 

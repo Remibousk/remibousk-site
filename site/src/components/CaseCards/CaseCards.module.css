@@ -58,9 +58,10 @@
 
 .subhead {
   font-family: var(--font-sans);
-  font-weight: var(--type-body-weight);
+  font-weight: var(--type-lead-weight);
   font-size: var(--type-lead-size);
   line-height: var(--type-lead-leading);
+  letter-spacing: var(--type-lead-tracking);
   color: var(--ink);
 }
 
@@ -181,9 +182,11 @@
 .featuredLabel {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-leading);
+  font-weight: var(--type-section-heading-weight);
+  font-size: var(--type-section-heading-size);
+  line-height: var(--type-section-heading-leading);
+  letter-spacing: var(--type-section-heading-tracking);
+  font-variation-settings: var(--font-variation-display);
   color: var(--ink);
 }
 
@@ -207,17 +210,19 @@
 
 .cardTitle {
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-leading);
+  font-weight: var(--type-card-weight);
+  font-size: var(--type-card-size);
+  line-height: var(--type-card-leading);
+  letter-spacing: var(--type-card-tracking);
   color: var(--ink);
 }
 
 .cardSubtitle {
   font-family: var(--font-sans);
-  font-weight: var(--type-body-weight);
+  font-weight: var(--type-lead-weight);
   font-size: var(--type-lead-size);
   line-height: var(--type-lead-leading);
+  letter-spacing: var(--type-lead-tracking);
   color: var(--ink);
 }
 

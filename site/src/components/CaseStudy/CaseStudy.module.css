@@ -155,7 +155,6 @@
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: 13px;
-  letter-spacing: -0.01em;
   line-height: 1.2;
   color: var(--grey-text);
   white-space: pre;
@@ -271,7 +270,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .metaLeftTight {
@@ -293,7 +293,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+  width: 100%;
   max-width: 620px;
+  min-width: 0;
 }
 
 /* Meta/Label role (Figma: Meta/Label). */
@@ -315,6 +317,7 @@
   line-height: var(--type-meta-leading);
   letter-spacing: var(--type-meta-tracking);
   font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--font-features-tabular);
   color: var(--ink);
 }
 
@@ -328,8 +331,8 @@
 
 /* Wide value blocks (What/Outcome/Overview text, framer-m9ips9: 418px) */
 .metaTextWide {
-  width: 418px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 418px;
 }
 
 /* "View live" link on /ctc (framer-lHcQo Variant 3) */
@@ -393,6 +396,7 @@
 .body em {
   font-family: var(--font-sans);
   font-style: italic;
+  font-weight: 400;
 }
 
 /* Paragraph spacing applies only between elements of one rich-text
