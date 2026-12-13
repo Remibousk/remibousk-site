@@ -39,6 +39,9 @@ body {
   font-weight: var(--type-body-weight);
   line-height: var(--type-body-leading);
   letter-spacing: 0;
+  font-optical-sizing: var(--font-optical-sizing);
+  font-feature-settings: var(--font-features);
+  font-variation-settings: var(--font-variation-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -49,7 +52,7 @@ body {
   color: var(--ink);
 }
 
-/* Headings default to Figtree SemiBold; components may override size. */
+/* Headings default to Allo SemiBold; components may override size. */
 h1,
 h2,
 h3,
@@ -59,6 +62,12 @@ h6 {
   font-family: var(--font-sans);
   font-weight: var(--type-heading-weight);
   color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  font-variation-settings: var(--font-variation-display);
 }
 
 a {

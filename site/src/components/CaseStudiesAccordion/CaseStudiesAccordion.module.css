@@ -21,9 +21,11 @@
   gap: 8px;
   padding: 0;
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-leading);
+  font-weight: var(--type-section-heading-weight);
+  font-size: var(--type-section-heading-size);
+  line-height: var(--type-section-heading-leading);
+  letter-spacing: var(--type-section-heading-tracking);
+  font-variation-settings: var(--font-variation-display);
   color: var(--ink);
   text-align: left;
   transition: color 0.45s cubic-bezier(0.22, 1.2, 0.36, 1);

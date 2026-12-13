@@ -1,17 +1,27 @@
 /*
- * Font family stacks. Figtree is self-hosted via next/font/local in
- * src/app/layout.tsx as --font-figtree-face (see src/fonts/).
+ * Font family stacks. Allo v1.2.4 (by Josh Puckett, SIL OFL 1.1) is
+ * self-hosted via next/font/local in src/app/layout.tsx as --font-allo-face
+ * (see src/fonts/).
  *
- * Legacy GT Walsheim / Inter / mono aliases remap to Figtree so existing
- * modules pick up the new typeface without per-file rewrites.
+ * Legacy GT Walsheim / Figtree / Inter / mono aliases remap to Allo so all
+ * modules inherit the typeface consistently.
  */
 
 :root {
-  /* Figtree → metric-adjusted next/font fallback → humanist/geometric sanses */
-  --font-sans: var(--font-figtree-face), "Figtree", "Segoe UI", "Helvetica Neue",
+  /* Allo → metric-adjusted next/font fallback → system sanses */
+  --font-sans: var(--font-allo-face), "Allo", "Segoe UI", "Helvetica Neue",
     Arial, system-ui, sans-serif;
-  /* Mono removed — former mono roles use Figtree */
+  /* Mono removed — former mono roles use Allo */
   --font-mono: var(--font-sans);
+
+  /* Variable font controls (ROND: 0 Sharp -> 50 Friendly -> 100 Round) */
+  --font-roundness: 28;
+  --font-display-roundness: 40;
+  --font-optical-sizing: auto;
+  --font-variation-body: "ROND" var(--font-roundness);
+  --font-variation-display: "ROND" var(--font-display-roundness);
+  --font-features: "ss01" 1, "ss05" 1;
+  --font-features-tabular: "ss01" 1, "ss05" 1, "tnum" 1;
 
   --font-figtree: var(--font-sans);
   --font-inter: var(--font-sans);

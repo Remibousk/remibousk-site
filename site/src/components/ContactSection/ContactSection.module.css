@@ -56,9 +56,10 @@
   max-width: 624px;
   width: 100%;
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-leading);
+  font-weight: var(--type-card-weight);
+  font-size: var(--type-card-size);
+  line-height: var(--type-card-leading);
+  letter-spacing: var(--type-card-tracking);
   color: var(--ink);
 }
 
@@ -87,9 +88,10 @@
   background: var(--btn-glass-bg);
   box-shadow: none;
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-leading);
+  font-weight: var(--type-card-weight);
+  font-size: var(--type-card-size);
+  line-height: var(--type-card-leading);
+  letter-spacing: var(--type-card-tracking);
   color: var(--ink);
   transition:
     background 0.1s cubic-bezier(1, -0.13, 0.3, 1.35),
@@ -115,7 +117,6 @@
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: 13px;
-  letter-spacing: -0.01em;
   line-height: 1em;
   color: var(--grey-text);
 }

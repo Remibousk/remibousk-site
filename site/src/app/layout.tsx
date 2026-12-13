@@ -1,31 +1,37 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import TypeDial from '@/components/TypeDial/TypeDial';
 import '@/styles/tokens.css';
 import '@/styles/fonts.css';
 import '@/styles/type.css';
 import '@/styles/globals.css';
 
-const figtree = localFont({
+const allo = localFont({
   src: [
     {
-      path: '../fonts/Figtree-Regular.woff2',
+      path: '../fonts/AlloVariable.woff2',
+      weight: '100 900',
+      style: 'normal',
+    },
+    {
+      path: '../fonts/Allo-Oblique.woff2',
       weight: '400',
-      style: 'normal',
+      style: 'italic',
     },
     {
-      path: '../fonts/Figtree-SemiBold.woff2',
+      path: '../fonts/Allo-MediumOblique.woff2',
+      weight: '500',
+      style: 'italic',
+    },
+    {
+      path: '../fonts/Allo-SemiBoldOblique.woff2',
       weight: '600',
-      style: 'normal',
-    },
-    {
-      path: '../fonts/Figtree-Bold.woff2',
-      weight: '700',
-      style: 'normal',
+      style: 'italic',
     },
   ],
-  variable: '--font-figtree-face',
+  variable: '--font-allo-face',
   display: 'swap',
-  // Metric-adjusted local fallback when Figtree is blocked / still loading.
+  // Metric-adjusted local fallback while Allo loads.
   adjustFontFallback: 'Arial',
   fallback: ['Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
 });
@@ -67,8 +73,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={figtree.variable}>
-      <body>{children}</body>
+    <html lang="en" className={allo.variable}>
+      <body>
+        {children}
+        <TypeDial />
+      </body>
     </html>
   );
 }

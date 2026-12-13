@@ -14,9 +14,11 @@
 .title {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: var(--type-heading-weight);
-  font-size: var(--type-h3-size);
-  line-height: var(--type-h3-leading);
+  font-weight: var(--type-section-heading-weight);
+  font-size: var(--type-section-heading-size);
+  line-height: var(--type-section-heading-leading);
+  letter-spacing: var(--type-section-heading-tracking);
+  font-variation-settings: var(--font-variation-display);
   color: var(--ink);
 }
 
@@ -57,10 +59,10 @@
   flex: 1;
   min-width: 0;
   font-family: var(--font-sans);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  font-size: var(--type-release-size);
+  font-weight: var(--type-card-weight);
+  line-height: var(--type-card-leading);
+  letter-spacing: var(--type-card-tracking);
   color: var(--ink);
 }
 
