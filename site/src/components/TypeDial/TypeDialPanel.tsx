@@ -1,104 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { DialRoot, useDialKit } from 'dialkit';
+import { DialRoot, DialStore, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 
-/* Baseline values currently baked into fonts.css and type.css. */
-const CSS_DEFAULTS = {
-  roundness: 28,
-  displayRoundness: 40,
-  opticalSize: 'auto',
-  manualOpsz: 14,
-  features: {
-    singleStoryA: true,
-    openFigures: false,
-    roundDots: true,
-    disambiguate: false,
-    brokenCurrency: false,
-    contextual: true,
-    typedArrows: true,
-  },
-  hero: { weight: 750, size: 70, leading: 1.06, tracking: 0 },
-  intro: { weight: 600, size: 28, leading: 1.3, tracking: 0 },
-  companyH1: { weight: 620, size: 64, leading: 1.06, tracking: -0.02 },
-  banners: { weight: 740, leading: 0.96, tracking: -0.025 },
-  sectionHeadings: {
-    weight: 720,
-    homeSize: 24,
-    caseH2Size: 40,
-    leading: 1.18,
-    tracking: -0.015,
-  },
-  cardItems: {
-    weight: 640,
-    cardSize: 22,
-    releaseSize: 21,
-    projectSize: 19,
-    leading: 1.22,
-    tracking: -0.01,
-  },
-  lead: { weight: 450, size: 20, leading: 1.38, tracking: -0.005 },
-  experienceRows: { weight: 480, size: 18, leading: 1.25, tracking: 0 },
-  body: { weight: 420, size: 18, leading: 28, tracking: 0 },
-  quote: { weight: 500, size: 22, leading: 30 },
-  smallUi: { weight: 460, size: 15, leading: 1.45, tracking: 0 },
-} as const;
-
-const MANAGED_VARS = [
-  '--font-roundness',
-  '--font-display-roundness',
-  '--font-optical-sizing',
-  '--font-variation-body',
-  '--font-variation-display',
-  '--font-features',
-  '--font-features-tabular',
-  '--type-hero-weight',
-  '--type-hero-size',
-  '--type-hero-leading',
-  '--type-hero-tracking',
-  '--type-intro-weight',
-  '--type-intro-size',
-  '--type-intro-leading',
-  '--type-intro-tracking',
-  '--type-title-weight',
-  '--type-title-size',
-  '--type-title-leading',
-  '--type-title-tracking',
-  '--type-banner-weight',
-  '--type-banner-leading',
-  '--type-banner-tracking',
-  '--type-section-heading-weight',
-  '--type-section-heading-size',
-  '--type-section-heading-leading',
-  '--type-section-heading-tracking',
-  '--type-section-size',
-  '--type-card-weight',
-  '--type-card-size',
-  '--type-release-size',
-  '--type-item-compact-size',
-  '--type-card-leading',
-  '--type-card-tracking',
-  '--type-lead-weight',
-  '--type-lead-size',
-  '--type-lead-leading',
-  '--type-lead-tracking',
-  '--type-timeline-weight',
-  '--type-timeline-size',
-  '--type-timeline-leading',
-  '--type-timeline-tracking',
-  '--type-body-weight',
-  '--type-body-size',
-  '--type-body-leading',
-  '--type-body-tracking',
-  '--type-quote-weight',
-  '--type-quote-size',
-  '--type-quote-leading',
-  '--type-small-weight',
-  '--type-small-size',
-  '--type-small-leading',
-  '--type-small-tracking',
-] as const;
+const PANEL_ID = 'allo-typography';
+const STYLE_ID = 'type-dial-overrides';
 
 function buildFeatures(f: {
   singleStoryA: boolean;
@@ -124,8 +31,55 @@ function fmtEm(n: number): string {
   return n === 0 ? '0' : `${Number(n.toFixed(3))}em`;
 }
 
+function fmtNum(n: number): string {
+  return String(Number(n.toFixed(2)));
+}
+
+function fmtClamp(minPx: number, fluid: string, maxPx: number): string {
+  return `clamp(${Math.min(minPx, maxPx)}px, ${fluid}, ${maxPx}px)`;
+}
+
+type Scope = 'root' | 'tabletUp' | 'desktopUp';
+
+type TokenRule = {
+  prop: string;
+  value: string;
+  scope: Scope;
+  changed: boolean;
+};
+
+function formatCss(rules: TokenRule[], onlyChanged: boolean): string {
+  const list = onlyChanged ? rules.filter((r) => r.changed) : rules;
+  if (!list.length) return '';
+
+  const byScope: Record<Scope, TokenRule[]> = {
+    root: [],
+    tabletUp: [],
+    desktopUp: [],
+  };
+  for (const r of list) byScope[r.scope].push(r);
+
+  const blocks: string[] = [];
+  if (byScope.root.length) {
+    blocks.push(
+      `:root {\n${byScope.root.map((r) => `  ${r.prop}: ${r.value};`).join('\n')}\n}`,
+    );
+  }
+  if (byScope.tabletUp.length) {
+    blocks.push(
+      `@media (min-width: 810px) {\n  :root {\n${byScope.tabletUp.map((r) => `    ${r.prop}: ${r.value};`).join('\n')}\n  }\n}`,
+    );
+  }
+  if (byScope.desktopUp.length) {
+    blocks.push(
+      `@media (min-width: 1200px) {\n  :root {\n${byScope.desktopUp.map((r) => `    ${r.prop}: ${r.value};`).join('\n')}\n  }\n}`,
+    );
+  }
+  return blocks.join('\n\n');
+}
+
 export default function TypeDialPanel() {
-  const cssDiffRef = useRef<Record<string, string>>({});
+  const changedCssRef = useRef('');
 
   // Literal values are kept inline here so DialKit's "Save changes" writer can
   // patch defaults straight back into this call.
@@ -234,14 +188,12 @@ export default function TypeDialPanel() {
       copyCss: { type: 'action', label: 'Copy changed CSS tokens' },
     },
     {
-      id: 'allo-typography',
+      id: PANEL_ID,
       persist: { key: 'allo-type-tuning-v5', presets: true },
       onAction: (action) => {
         if (action !== 'copyCss') return;
-        const entries = Object.entries(cssDiffRef.current);
-        const css = entries.length
-          ? `:root {\n${entries.map(([k, val]) => `  ${k}: ${val};`).join('\n')}\n}`
-          : '/* All typography tokens are at defaults */';
+        const css =
+          changedCssRef.current || '/* All typography tokens are at defaults */';
         if (navigator.clipboard?.writeText) {
           void navigator.clipboard.writeText(css);
         } else {
@@ -252,146 +204,119 @@ export default function TypeDialPanel() {
   );
 
   useEffect(() => {
-    const root = document.documentElement;
-    const diff: Record<string, string> = {};
+    const defaults = DialStore.getDefaults(PANEL_ID);
+    const isChanged = (path: string, current: unknown) =>
+      defaults !== undefined && defaults[path] !== current;
 
-    const sync = (prop: string, val: string, isDefault: boolean) => {
-      if (isDefault) {
-        root.style.removeProperty(prop);
-      } else {
-        root.style.setProperty(prop, val);
-        diff[prop] = val;
-      }
-    };
-
-    const rondChanged = v.roundness !== CSS_DEFAULTS.roundness;
-    const displayRondChanged = v.displayRoundness !== CSS_DEFAULTS.displayRoundness;
+    const rondChanged = isChanged('roundness', v.roundness);
+    const displayRondChanged = isChanged('displayRoundness', v.displayRoundness);
+    const opszModeChanged = isChanged('opticalSize', v.opticalSize);
     const manualOpsz = v.opticalSize === 'manual';
-
-    sync('--font-roundness', String(v.roundness), !rondChanged);
-    sync('--font-display-roundness', String(v.displayRoundness), !displayRondChanged);
-    sync('--font-optical-sizing', manualOpsz ? 'none' : 'auto', !manualOpsz);
-    sync(
-      '--font-variation-body',
-      manualOpsz
-        ? `"ROND" ${v.roundness}, "opsz" ${v.manualOpsz}`
-        : `"ROND" ${v.roundness}`,
-      !rondChanged && !manualOpsz,
-    );
-    sync(
-      '--font-variation-display',
-      manualOpsz
-        ? `"ROND" ${v.displayRoundness}, "opsz" ${v.manualOpsz}`
-        : `"ROND" ${v.displayRoundness}`,
-      !displayRondChanged && !manualOpsz,
-    );
+    const manualOpszChanged = manualOpsz && isChanged('manualOpsz', v.manualOpsz);
 
     const featStr = buildFeatures(v.features);
-    const featDefault = featStr === '"ss01" 1, "ss05" 1';
-    sync('--font-features', featStr, featDefault);
-    sync('--font-features-tabular', `${featStr}, "tnum" 1`, featDefault);
+    const featChanged =
+      isChanged('features.singleStoryA', v.features.singleStoryA) ||
+      isChanged('features.openFigures', v.features.openFigures) ||
+      isChanged('features.roundDots', v.features.roundDots) ||
+      isChanged('features.disambiguate', v.features.disambiguate) ||
+      isChanged('features.brokenCurrency', v.features.brokenCurrency) ||
+      isChanged('features.contextual', v.features.contextual) ||
+      isChanged('features.typedArrows', v.features.typedArrows);
 
-    sync('--type-hero-weight', String(v.hero.weight), v.hero.weight === CSS_DEFAULTS.hero.weight);
-    sync('--type-hero-size', `${v.hero.size}px`, v.hero.size === CSS_DEFAULTS.hero.size);
-    sync('--type-hero-leading', String(Number(v.hero.leading.toFixed(2))), v.hero.leading === CSS_DEFAULTS.hero.leading);
-    sync('--type-hero-tracking', fmtEm(v.hero.tracking), v.hero.tracking === CSS_DEFAULTS.hero.tracking);
+    const rules: TokenRule[] = [
+      { prop: '--font-roundness', value: String(v.roundness), scope: 'root', changed: rondChanged },
+      { prop: '--font-display-roundness', value: String(v.displayRoundness), scope: 'root', changed: displayRondChanged },
+      { prop: '--font-optical-sizing', value: manualOpsz ? 'none' : 'auto', scope: 'root', changed: opszModeChanged },
+      {
+        prop: '--font-variation-body',
+        value: manualOpsz
+          ? `"ROND" ${v.roundness}, "opsz" ${v.manualOpsz}`
+          : `"ROND" ${v.roundness}`,
+        scope: 'root',
+        changed: rondChanged || opszModeChanged || manualOpszChanged,
+      },
+      {
+        prop: '--font-variation-display',
+        value: manualOpsz
+          ? `"ROND" ${v.displayRoundness}, "opsz" ${v.manualOpsz}`
+          : `"ROND" ${v.displayRoundness}`,
+        scope: 'root',
+        changed: displayRondChanged || opszModeChanged || manualOpszChanged,
+      },
+      { prop: '--font-features', value: featStr, scope: 'root', changed: featChanged },
+      { prop: '--font-features-tabular', value: `${featStr}, "tnum" 1`, scope: 'root', changed: featChanged },
 
-    sync('--type-intro-weight', String(v.intro.weight), v.intro.weight === CSS_DEFAULTS.intro.weight);
-    sync('--type-intro-size', `${v.intro.size}px`, v.intro.size === CSS_DEFAULTS.intro.size);
-    sync('--type-intro-leading', String(Number(v.intro.leading.toFixed(2))), v.intro.leading === CSS_DEFAULTS.intro.leading);
-    sync('--type-intro-tracking', fmtEm(v.intro.tracking), v.intro.tracking === CSS_DEFAULTS.intro.tracking);
+      { prop: '--type-hero-weight', value: String(v.hero.weight), scope: 'root', changed: isChanged('hero.weight', v.hero.weight) },
+      { prop: '--type-hero-size', value: fmtClamp(36, '6.4vw', v.hero.size), scope: 'root', changed: isChanged('hero.size', v.hero.size) },
+      { prop: '--type-hero-leading', value: fmtNum(v.hero.leading), scope: 'root', changed: isChanged('hero.leading', v.hero.leading) },
+      { prop: '--type-hero-tracking', value: fmtEm(v.hero.tracking), scope: 'root', changed: isChanged('hero.tracking', v.hero.tracking) },
 
-    sync('--type-title-weight', String(v.companyH1.weight), v.companyH1.weight === CSS_DEFAULTS.companyH1.weight);
-    sync('--type-title-size', `${v.companyH1.size}px`, v.companyH1.size === CSS_DEFAULTS.companyH1.size);
-    sync('--type-title-leading', String(Number(v.companyH1.leading.toFixed(2))), v.companyH1.leading === CSS_DEFAULTS.companyH1.leading);
-    sync('--type-title-tracking', fmtEm(v.companyH1.tracking), v.companyH1.tracking === CSS_DEFAULTS.companyH1.tracking);
+      { prop: '--type-intro-weight', value: String(v.intro.weight), scope: 'root', changed: isChanged('intro.weight', v.intro.weight) },
+      { prop: '--type-intro-size', value: `${v.intro.size}px`, scope: 'tabletUp', changed: isChanged('intro.size', v.intro.size) },
+      { prop: '--type-intro-leading', value: fmtNum(v.intro.leading), scope: 'root', changed: isChanged('intro.leading', v.intro.leading) },
+      { prop: '--type-intro-tracking', value: fmtEm(v.intro.tracking), scope: 'root', changed: isChanged('intro.tracking', v.intro.tracking) },
 
-    sync('--type-banner-weight', String(v.banners.weight), v.banners.weight === CSS_DEFAULTS.banners.weight);
-    sync('--type-banner-leading', String(Number(v.banners.leading.toFixed(2))), v.banners.leading === CSS_DEFAULTS.banners.leading);
-    sync('--type-banner-tracking', fmtEm(v.banners.tracking), v.banners.tracking === CSS_DEFAULTS.banners.tracking);
+      { prop: '--type-title-weight', value: String(v.companyH1.weight), scope: 'root', changed: isChanged('companyH1.weight', v.companyH1.weight) },
+      { prop: '--type-title-size', value: fmtClamp(40, '6vw', v.companyH1.size), scope: 'root', changed: isChanged('companyH1.size', v.companyH1.size) },
+      { prop: '--type-title-leading', value: fmtNum(v.companyH1.leading), scope: 'root', changed: isChanged('companyH1.leading', v.companyH1.leading) },
+      { prop: '--type-title-tracking', value: fmtEm(v.companyH1.tracking), scope: 'root', changed: isChanged('companyH1.tracking', v.companyH1.tracking) },
 
-    sync(
-      '--type-section-heading-weight',
-      String(v.sectionHeadings.weight),
-      v.sectionHeadings.weight === CSS_DEFAULTS.sectionHeadings.weight,
-    );
-    sync(
-      '--type-section-heading-size',
-      `${v.sectionHeadings.homeSize}px`,
-      v.sectionHeadings.homeSize === CSS_DEFAULTS.sectionHeadings.homeSize,
-    );
-    sync(
-      '--type-section-size',
-      `${v.sectionHeadings.caseH2Size}px`,
-      v.sectionHeadings.caseH2Size === CSS_DEFAULTS.sectionHeadings.caseH2Size,
-    );
-    sync(
-      '--type-section-heading-leading',
-      String(Number(v.sectionHeadings.leading.toFixed(2))),
-      v.sectionHeadings.leading === CSS_DEFAULTS.sectionHeadings.leading,
-    );
-    sync(
-      '--type-section-heading-tracking',
-      fmtEm(v.sectionHeadings.tracking),
-      v.sectionHeadings.tracking === CSS_DEFAULTS.sectionHeadings.tracking,
-    );
+      { prop: '--type-banner-weight', value: String(v.banners.weight), scope: 'root', changed: isChanged('banners.weight', v.banners.weight) },
+      { prop: '--type-banner-leading', value: fmtNum(v.banners.leading), scope: 'root', changed: isChanged('banners.leading', v.banners.leading) },
+      { prop: '--type-banner-tracking', value: fmtEm(v.banners.tracking), scope: 'root', changed: isChanged('banners.tracking', v.banners.tracking) },
 
-    sync('--type-card-weight', String(v.cardItems.weight), v.cardItems.weight === CSS_DEFAULTS.cardItems.weight);
-    sync('--type-card-size', `${v.cardItems.cardSize}px`, v.cardItems.cardSize === CSS_DEFAULTS.cardItems.cardSize);
-    sync('--type-release-size', `${v.cardItems.releaseSize}px`, v.cardItems.releaseSize === CSS_DEFAULTS.cardItems.releaseSize);
-    sync('--type-item-compact-size', `${v.cardItems.projectSize}px`, v.cardItems.projectSize === CSS_DEFAULTS.cardItems.projectSize);
-    sync('--type-card-leading', String(Number(v.cardItems.leading.toFixed(2))), v.cardItems.leading === CSS_DEFAULTS.cardItems.leading);
-    sync('--type-card-tracking', fmtEm(v.cardItems.tracking), v.cardItems.tracking === CSS_DEFAULTS.cardItems.tracking);
+      { prop: '--type-section-heading-weight', value: String(v.sectionHeadings.weight), scope: 'root', changed: isChanged('sectionHeadings.weight', v.sectionHeadings.weight) },
+      { prop: '--type-section-heading-size', value: `${v.sectionHeadings.homeSize}px`, scope: 'tabletUp', changed: isChanged('sectionHeadings.homeSize', v.sectionHeadings.homeSize) },
+      { prop: '--type-section-size', value: fmtClamp(28, '4vw', v.sectionHeadings.caseH2Size), scope: 'root', changed: isChanged('sectionHeadings.caseH2Size', v.sectionHeadings.caseH2Size) },
+      { prop: '--type-section-heading-leading', value: fmtNum(v.sectionHeadings.leading), scope: 'root', changed: isChanged('sectionHeadings.leading', v.sectionHeadings.leading) },
+      { prop: '--type-section-heading-tracking', value: fmtEm(v.sectionHeadings.tracking), scope: 'root', changed: isChanged('sectionHeadings.tracking', v.sectionHeadings.tracking) },
 
-    sync('--type-lead-weight', String(v.lead.weight), v.lead.weight === CSS_DEFAULTS.lead.weight);
-    sync('--type-lead-size', `${v.lead.size}px`, v.lead.size === CSS_DEFAULTS.lead.size);
-    sync('--type-lead-leading', String(Number(v.lead.leading.toFixed(2))), v.lead.leading === CSS_DEFAULTS.lead.leading);
-    sync('--type-lead-tracking', fmtEm(v.lead.tracking), v.lead.tracking === CSS_DEFAULTS.lead.tracking);
+      { prop: '--type-card-weight', value: String(v.cardItems.weight), scope: 'root', changed: isChanged('cardItems.weight', v.cardItems.weight) },
+      { prop: '--type-card-size', value: `${v.cardItems.cardSize}px`, scope: 'tabletUp', changed: isChanged('cardItems.cardSize', v.cardItems.cardSize) },
+      { prop: '--type-release-size', value: `${v.cardItems.releaseSize}px`, scope: 'tabletUp', changed: isChanged('cardItems.releaseSize', v.cardItems.releaseSize) },
+      { prop: '--type-item-compact-size', value: `${v.cardItems.projectSize}px`, scope: 'tabletUp', changed: isChanged('cardItems.projectSize', v.cardItems.projectSize) },
+      { prop: '--type-card-leading', value: fmtNum(v.cardItems.leading), scope: 'root', changed: isChanged('cardItems.leading', v.cardItems.leading) },
+      { prop: '--type-card-tracking', value: fmtEm(v.cardItems.tracking), scope: 'root', changed: isChanged('cardItems.tracking', v.cardItems.tracking) },
 
-    sync(
-      '--type-timeline-weight',
-      String(v.experienceRows.weight),
-      v.experienceRows.weight === CSS_DEFAULTS.experienceRows.weight,
-    );
-    sync(
-      '--type-timeline-size',
-      `${v.experienceRows.size}px`,
-      v.experienceRows.size === CSS_DEFAULTS.experienceRows.size,
-    );
-    sync(
-      '--type-timeline-leading',
-      String(Number(v.experienceRows.leading.toFixed(2))),
-      v.experienceRows.leading === CSS_DEFAULTS.experienceRows.leading,
-    );
-    sync(
-      '--type-timeline-tracking',
-      fmtEm(v.experienceRows.tracking),
-      v.experienceRows.tracking === CSS_DEFAULTS.experienceRows.tracking,
-    );
+      { prop: '--type-lead-weight', value: String(v.lead.weight), scope: 'root', changed: isChanged('lead.weight', v.lead.weight) },
+      { prop: '--type-lead-size', value: `${v.lead.size}px`, scope: 'tabletUp', changed: isChanged('lead.size', v.lead.size) },
+      { prop: '--type-lead-leading', value: fmtNum(v.lead.leading), scope: 'root', changed: isChanged('lead.leading', v.lead.leading) },
+      { prop: '--type-lead-tracking', value: fmtEm(v.lead.tracking), scope: 'root', changed: isChanged('lead.tracking', v.lead.tracking) },
 
-    sync('--type-body-weight', String(v.body.weight), v.body.weight === CSS_DEFAULTS.body.weight);
-    sync('--type-body-size', `${v.body.size}px`, v.body.size === CSS_DEFAULTS.body.size);
-    sync('--type-body-leading', `${v.body.leading}px`, v.body.leading === CSS_DEFAULTS.body.leading);
-    sync('--type-body-tracking', fmtEm(v.body.tracking), v.body.tracking === CSS_DEFAULTS.body.tracking);
+      { prop: '--type-timeline-weight', value: String(v.experienceRows.weight), scope: 'root', changed: isChanged('experienceRows.weight', v.experienceRows.weight) },
+      { prop: '--type-timeline-size', value: `${v.experienceRows.size}px`, scope: 'tabletUp', changed: isChanged('experienceRows.size', v.experienceRows.size) },
+      { prop: '--type-timeline-leading', value: fmtNum(v.experienceRows.leading), scope: 'root', changed: isChanged('experienceRows.leading', v.experienceRows.leading) },
+      { prop: '--type-timeline-tracking', value: fmtEm(v.experienceRows.tracking), scope: 'root', changed: isChanged('experienceRows.tracking', v.experienceRows.tracking) },
 
-    sync('--type-quote-weight', String(v.quote.weight), v.quote.weight === CSS_DEFAULTS.quote.weight);
-    sync('--type-quote-size', `${v.quote.size}px`, v.quote.size === CSS_DEFAULTS.quote.size);
-    sync('--type-quote-leading', `${v.quote.leading}px`, v.quote.leading === CSS_DEFAULTS.quote.leading);
+      { prop: '--type-body-weight', value: String(v.body.weight), scope: 'root', changed: isChanged('body.weight', v.body.weight) },
+      { prop: '--type-body-size', value: `${v.body.size}px`, scope: 'tabletUp', changed: isChanged('body.size', v.body.size) },
+      { prop: '--type-body-leading', value: `${v.body.leading}px`, scope: 'desktopUp', changed: isChanged('body.leading', v.body.leading) },
+      { prop: '--type-body-tracking', value: fmtEm(v.body.tracking), scope: 'root', changed: isChanged('body.tracking', v.body.tracking) },
 
-    sync('--type-small-weight', String(v.smallUi.weight), v.smallUi.weight === CSS_DEFAULTS.smallUi.weight);
-    sync('--type-small-size', `${v.smallUi.size}px`, v.smallUi.size === CSS_DEFAULTS.smallUi.size);
-    sync('--type-small-leading', String(Number(v.smallUi.leading.toFixed(2))), v.smallUi.leading === CSS_DEFAULTS.smallUi.leading);
-    sync('--type-small-tracking', fmtEm(v.smallUi.tracking), v.smallUi.tracking === CSS_DEFAULTS.smallUi.tracking);
+      { prop: '--type-quote-weight', value: String(v.quote.weight), scope: 'root', changed: isChanged('quote.weight', v.quote.weight) },
+      { prop: '--type-quote-size', value: `${v.quote.size}px`, scope: 'tabletUp', changed: isChanged('quote.size', v.quote.size) },
+      { prop: '--type-quote-leading', value: `${v.quote.leading}px`, scope: 'desktopUp', changed: isChanged('quote.leading', v.quote.leading) },
 
-    cssDiffRef.current = diff;
+      { prop: '--type-small-weight', value: String(v.smallUi.weight), scope: 'root', changed: isChanged('smallUi.weight', v.smallUi.weight) },
+      { prop: '--type-small-size', value: `${v.smallUi.size}px`, scope: 'tabletUp', changed: isChanged('smallUi.size', v.smallUi.size) },
+      { prop: '--type-small-leading', value: fmtNum(v.smallUi.leading), scope: 'root', changed: isChanged('smallUi.leading', v.smallUi.leading) },
+      { prop: '--type-small-tracking', value: fmtEm(v.smallUi.tracking), scope: 'root', changed: isChanged('smallUi.tracking', v.smallUi.tracking) },
+    ];
+
+    let styleEl = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = STYLE_ID;
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = formatCss(rules, false);
+    changedCssRef.current = formatCss(rules, true);
   }, [v]);
 
   useEffect(() => {
-    const root = document.documentElement;
     return () => {
-      for (const prop of MANAGED_VARS) {
-        root.style.removeProperty(prop);
-      }
+      document.getElementById(STYLE_ID)?.remove();
     };
   }, []);
 

@@ -1,7 +1,8 @@
 /*
- * Type scale tokens — independent semantic roles for Allo (ROND 40 + ss01/ss05).
- * Bold 700+ landmark ladder (760 Hero -> 740 Company/H1 & Banners -> 720 Sections)
- * stepping cleanly down through SemiBold items (640–680) to optically balanced
+ * Type scale tokens — independent semantic roles for Allo
+ * (ROND 28 body / ROND 40 display + ss01/ss05).
+ * Bold landmark ladder (750 Hero -> 740 Banners -> 720 Sections -> 620 Company/H1)
+ * stepping cleanly down through SemiBold items (600–680) to optically balanced
  * light-surface body/UI weights (420–500).
  */
 
@@ -63,7 +64,7 @@
   --type-banner-leading: 0.96;
   --type-banner-tracking: -0.025em;
 
-  /* --- Section headings (Latest release, Featured, Side Projects, Exprience, Case H2) --- */
+  /* --- Section headings (Latest release, Featured, Side Projects, Experience, Case H2) --- */
   --type-section-heading-weight: 720;
   --type-section-heading-size: var(--type-h3-size);
   --type-section-heading-leading: 1.18;
@@ -149,8 +150,8 @@
     --type-small-size: 14px;
     --type-quote-size: 18px;
     --type-quote-leading: 26px;
-    --type-timeline-size: 15px;
-    --type-item-compact-size: 15px;
+    --type-timeline-size: 16px;
+    --type-item-compact-size: 17px;
     --type-release-size: 18px;
   }
 }
